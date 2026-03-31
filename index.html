@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoom Optical — Opticien à Sucy-en-Brie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ===== RESET ===== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      --ink: #141414;
+      --ink-light: #2a2a2a;
+      --warm-bg: #f9f6f1;
+      --warm-bg-alt: #f2ede6;
+      --gold: #b8923a;
+      --gold-light: #d4ab55;
+      --stone: #e0d9cf;
+      --muted: #6b6460;
+      --white: #ffffff;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --max-w: 1400px;
+      --nav-h: 80px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--warm-bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-48px);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(48px);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+    }
+
+    .reveal.visible,
+    .reveal-left.visible,
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    .stagger-1 {
+      transition-delay: 0.10s;
+    }
+
+    .stagger-2 {
+      transition-delay: 0.20s;
+    }
+
+    .stagger-3 {
+      transition-delay: 0.30s;
+    }
+
+    .stagger-4 {
+      transition-delay: 0.40s;
+    }
+
+    .stagger-5 {
+      transition-delay: 0.50s;
+    }
+
+    .stagger-6 {
+      transition-delay: 0.60s;
+    }
+
+    .stagger-7 {
+      transition-delay: 0.70s;
+    }
+
+    /* ===== SECTION LABELS ===== */
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4vw, 4rem);
+      font-weight: 300;
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9375rem 2rem;
+      border-radius: 2px;
+      transition: background 0.2s var(--ease-out), transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.6);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* ===================================================
+       NAVBAR
+    =================================================== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+    }
+
+    .nav.scrolled {
+      background: rgba(249, 246, 241, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 var(--stone);
+    }
+
+    .nav__inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .nav__logo {
+      height: 96px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      transition: filter 0.4s;
+    }
+
+    .nav.scrolled .nav__logo {
+      filter: brightness(0) invert(0);
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav__links a {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      transition: color 0.2s;
+    }
+
+    .nav.scrolled .nav__links a {
+      color: var(--muted);
+    }
+
+    .nav__links a:hover,
+    .nav.scrolled .nav__links a:hover {
+      color: var(--gold);
+    }
+
+    .nav__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--gold);
+      border: 1px solid rgba(184, 146, 58, 0.6);
+      padding: 0.5rem 1.25rem;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .nav__cta:hover {
+      background: var(--gold);
+      color: var(--white);
+      border-color: var(--gold);
+    }
+
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav__hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--white);
+      transition: transform 0.3s, opacity 0.3s, background 0.4s;
+    }
+
+    .nav.scrolled .nav__hamburger span {
+      background: var(--ink);
+    }
+
+    .nav__hamburger.open span:nth-child(1) {
+      transform: rotate(45deg) translate(4.5px, 4.5px);
+    }
+
+    .nav__hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav__hamburger.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(4.5px, -4.5px);
+    }
+
+    /* Mobile drawer */
+    .nav__mobile {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      background: var(--warm-bg);
+      border-bottom: 1px solid var(--stone);
+      padding: 2rem;
+      z-index: 99;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .nav__mobile.open {
+      display: flex;
+    }
+
+    .nav__mobile a {
+      font-size: 0.9375rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav__mobile a:hover {
+      color: var(--gold);
+    }
+
+    .nav__mobile .nav__mobile-cta {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* ===================================================
+       HERO
+    =================================================== */
+    .hero {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: 55% 45%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__left {
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(var(--nav-h) + 6rem) 4rem 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero__eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero__eyebrow::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero__h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.25rem, 5.5vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero__h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero__sub {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.45);
+      max-width: 40ch;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .hero__badges {
+      margin-top: 4.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .badge__label {
+      display: block;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.28);
+      margin-bottom: 0.3rem;
+    }
+
+    .badge__value {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .hero__right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--ink) 0%, rgba(20, 20, 20, 0.2) 60%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* ===================================================
+       STATEMENT TICKER
+    =================================================== */
+    .statement {
+      background: var(--gold);
+      padding: 1.125rem 0;
+      overflow: hidden;
+    }
+
+    .statement__track {
+      display: flex;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+
+    .statement__item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0 2.5rem;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .statement__sep {
+      display: block;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ===================================================
+       PRESENTATION
+    =================================================== */
+    .presentation {
+      padding: 9rem 0;
+      overflow: hidden;
+    }
+
+    .presentation__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      align-items: center;
+    }
+
+    .presentation__img-col {
+      position: relative;
+      padding-right: 5rem;
+      padding-bottom: 4rem;
+    }
+
+    .presentation__img-main {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .presentation__img-accent {
+      position: absolute;
+      bottom: 0;
+      right: 2.5rem;
+      width: 44%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border: 6px solid var(--warm-bg);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+      border-radius: 10px;
+
+    }
+
+    .presentation__text-col {
+      padding-left: 3rem;
+    }
+
+    .presentation__body {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 48ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .certifications {
+      margin-top: 3rem;
+      border-top: 1px solid var(--stone);
+      padding-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .cert-item::before {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ===================================================
+       SERVICES
+    =================================================== */
+    .services {
+      background: var(--ink);
+      padding: 9rem 0;
+      overflow: hidden;
+    }
+
+    .services__header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 5rem;
+    }
+
+    .services__header .section-title {
+      color: var(--white);
+    }
+
+    .services__intro {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.38);
+      max-width: 50ch;
+      align-self: end;
+    }
+
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .service-card {
+      background: var(--ink);
+      padding: 2.75rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s var(--ease-out);
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.45s var(--ease-out);
+    }
+
+    .service-card:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .service-card:hover::after {
+      width: 100%;
+    }
+
+    .service-card__num {
+      font-family: var(--font-display);
+      font-size: 3.25rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.06);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    .service-card:hover .service-card__num {
+      color: rgba(184, 146, 58, 0.15);
+    }
+
+    .service-card__title {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+
+    .service-card__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .service-card__list li {
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.35);
+      padding-left: 1rem;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .service-card__list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 5px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .service-card:hover .service-card__list li {
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    /* ===================================================
+       BRANDS TICKER
+    =================================================== */
+    .brands {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--stone);
+      overflow: hidden;
+    }
+
+    .brands__label {
+      text-align: center;
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3rem;
+    }
+
+    .brands__track {
+      overflow: hidden;
+    }
+
+    .brands__inner {
+      display: flex;
+      width: max-content;
+      animation: brandsScroll 22s linear infinite;
+    }
+
+    .brands__item {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 3.5rem;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--stone);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.2s;
+      cursor: default;
+    }
+
+    .brands__item:hover {
+      color: var(--ink);
+    }
+
+    @keyframes brandsScroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ===================================================
+       GALLERY
+    =================================================== */
+    .gallery {
+      padding: 9rem 0;
+      overflow: hidden;
+    }
+
+    .gallery__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+    }
+
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0.75rem;
+    }
+
+    .gallery__item {
+      overflow: hidden;
+      background: var(--stone);
+      border-radius: 10px;
+
+    }
+
+    .gallery__item:nth-child(1) {
+      grid-column: 1 / 6;
+      grid-row: 1 / 3;
+    }
+
+    .gallery__item:nth-child(2) {
+      grid-column: 6 / 9;
+      grid-row: 1;
+    }
+
+    .gallery__item:nth-child(3) {
+      grid-column: 9 / 13;
+      grid-row: 1;
+    }
+
+    .gallery__item:nth-child(4) {
+      grid-column: 6 / 9;
+      grid-row: 2;
+    }
+
+    .gallery__item:nth-child(5) {
+      grid-column: 9 / 13;
+      grid-row: 2;
+    }
+
+    .gallery__item:nth-child(6) {
+      grid-column: 1 / 5;
+      grid-row: 3;
+    }
+
+    .gallery__item:nth-child(7) {
+      grid-column: 5 / 13;
+      grid-row: 3;
+    }
+
+    .gallery__img {
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    .gallery__item:hover .gallery__img {
+      transform: scale(1.05);
+    }
+
+    /* ===================================================
+       AVANTAGES
+    =================================================== */
+    .avantages {
+      background: var(--warm-bg-alt);
+      padding: 9rem 0;
+      overflow: hidden;
+    }
+
+    .avantages__header {
+      margin-bottom: 5rem;
+    }
+
+    .avantages__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .avantage-card {
+      background: var(--warm-bg);
+      padding: 3.5rem 2.25rem;
+      position: relative;
+      transition: background 0.3s var(--ease-out);
+    }
+
+    .avantage-card:hover {
+      background: var(--white);
+    }
+
+    .avantage-card__num {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--stone);
+      margin-bottom: 1.75rem;
+      transition: color 0.35s var(--ease-out);
+    }
+
+    .avantage-card:hover .avantage-card__num {
+      color: var(--gold);
+    }
+
+    .avantage-card__title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 0.875rem;
+    }
+
+    .avantage-card__text {
+      font-size: 0.875rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    /* ===================================================
+       CONTACT
+    =================================================== */
+    .contact {
+      padding: 9rem 0;
+      overflow: hidden;
+    }
+
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: start;
+    }
+
+    .contact__details {
+      margin-top: 2.5rem;
+    }
+
+    .contact__row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1.875rem 0;
+      border-bottom: 1px solid var(--stone);
+    }
+
+    .contact__row:first-child {
+      border-top: 1px solid var(--stone);
+    }
+
+    .contact__row-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact__row-value {
+      font-family: var(--font-display);
+      font-size: 1.875rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .contact__row-value a {
+      transition: color 0.2s;
+    }
+
+    .contact__row-value a:hover {
+      color: var(--gold);
+    }
+
+    .contact__row-sub {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .contact__social {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .contact__social-lbl {
+      font-size: 0.6875rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact__social a {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--stone);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .contact__social a:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .contact__visual-wrap {
+      position: relative;
+    }
+
+    .contact__visual-wrap {
+      position: relative;
+    }
+
+    .contact__visual {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .contact__visual-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #b8923ad1;
+      padding: 2.5rem 2rem 2rem;
+      border-radius: 10px;
+    }
+
+    .contact__visual-address {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.45;
+    }
+
+    /* ===================================================
+       FOOTER
+    =================================================== */
+    .footer {
+      background: var(--ink);
+      padding: 3rem 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer__logo {
+      height: 180px;
+      object-fit: contain;
+      filter: brightness(0) invert(1) opacity(0.4);
+    }
+
+    .footer__copy {
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer__links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.28);
+      transition: color 0.2s;
+    }
+
+    .footer__links a:hover {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* ===================================================
+       RESPONSIVE
+    =================================================== */
+    @media (max-width: 1100px) {
+      .services__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .services__header {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .avantages__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact__grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero__right {
+        display: none;
+      }
+
+      .hero__left {
+        min-height: 100dvh;
+        padding: calc(var(--nav-h) + 4rem) 2rem 4rem;
+        background-image: url('https://le-de.cdn-website.com/fe1ff0adf8c74240aa503d04dacb48c3/dms3rep/multi/opt/63b7110a-327c-4e02-ad23-b2e0709c314e-1600-1992w.jpg');
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+
+      .hero__left::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(20, 20, 20, 0.78);
+        z-index: 0;
+      }
+
+      .hero__left>* {
+        position: relative;
+        z-index: 1;
+      }
+
+      .presentation__grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+
+      .presentation__img-col {
+        padding-right: 0;
+        padding-bottom: 5rem;
+      }
+
+      .presentation__img-accent {
+        right: 1rem;
+      }
+
+      .presentation__text-col {
+        padding-left: 0;
+      }
+
+      .gallery__grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+
+      .gallery__item {
+        grid-column: auto !important;
+        grid-row: auto !important;
+      }
+
+      .gallery__img {
+        min-height: 220px;
+      }
+
+      .nav__links {
+        display: none;
+      }
+
+      .nav__cta {
+        display: none;
+      }
+
+      .nav__hamburger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 1.25rem;
+      }
+
+      :root {
+        --nav-h: 64px;
+      }
+
+      .hero__h1 {
+        font-size: 3rem;
+      }
+
+      .hero__badges {
+        gap: 1.5rem;
+      }
+
+      .services__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .avantages__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery__img {
+        min-height: 260px;
+      }
+
+      .gallery__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+
+      .footer__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+      }
+
+      .footer__links {
+        flex-wrap: wrap;
+        gap: 1.25rem;
+      }
+
+      .contact__row-value {
+        font-size: 1.5rem;
+      }
+
+      .presentation,
+      .services,
+      .gallery,
+      .avantages,
+      .contact {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================================
+       NAVBAR
+  ===================================================== -->
+  <nav class="nav" id="navbar">
+    <div class="nav__inner">
+      <a href="#">
+        <img src="logoZoom.png" alt="Zoom Optical" class="nav__logo" id="navLogo">
+      </a>
+
+      <ul class="nav__links">
+        <li><a href="#presentation">L'Opticien</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Galerie</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="tel:0145903405" class="nav__cta">01 45 90 34 05</a>
+
+      <button class="nav__hamburger" id="hamburger" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="nav__mobile" id="mobileNav" role="dialog" aria-label="Menu navigation">
+    <a href="#presentation" class="nav__mobile-link">L'Opticien</a>
+    <a href="#services" class="nav__mobile-link">Services</a>
+    <a href="#gallery" class="nav__mobile-link">Galerie</a>
+    <a href="#contact" class="nav__mobile-link">Contact</a>
+    <a href="tel:0145903405" class="nav__mobile-cta">01 45 90 34 05</a>
+  </div>
+
+  <!-- =====================================================
+       HERO
+  ===================================================== -->
+  <section class="hero" id="top">
+    <div class="hero__left">
+      <p class="hero__eyebrow">Sucy-en-Brie &mdash; Val-de-Marne (94)</p>
+
+      <h1 class="hero__h1">
+        L'art de<br>
+        <em>voir juste,</em><br>
+        en beauté.
+      </h1>
+
+      <p class="hero__sub">
+        La qualité au meilleur prix chez votre opticien Zoom Optical. Partenariats mutuelles, facilités de paiement et
+        expertise optométriste au service de votre vision.
+      </p>
+
+      <div class="hero__actions">
+        <a href="tel:0145903405" class="btn-primary">Prendre rendez-vous</a>
+        <a href="#services" class="btn-ghost">Découvrir nos services</a>
+      </div>
+
+      <div class="hero__badges">
+        <div class="badge">
+          <span class="badge__label">Ouvert</span>
+          <span class="badge__value">Le dimanche</span>
+        </div>
+        <div class="badge">
+          <span class="badge__label">Offre</span>
+          <span class="badge__value">2ème paire offerte</span>
+        </div>
+        <div class="badge">
+          <span class="badge__label">Tiers payant</span>
+          <span class="badge__value">Toutes mutuelles</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__right">
+      <img src="2fad98e0-f71b-4d1b-828d-7f9089013bcb-1600.jpg" alt="Collection de lunettes Zoom Optical"
+        class="hero__img" id="heroImg">
+      <div class="hero__overlay" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       STATEMENT TICKER
+  ===================================================== -->
+  <div class="statement" aria-hidden="true">
+    <div class="statement__track">
+      <span class="statement__item">Test de la vue gratuit<span class="statement__sep"></span></span>
+      <span class="statement__item">2ème paire offerte pour tous<span class="statement__sep"></span></span>
+      <span class="statement__item">Ouvert le dimanche matin<span class="statement__sep"></span></span>
+      <span class="statement__item">Partenariat toutes mutuelles<span class="statement__sep"></span></span>
+      <span class="statement__item">Facilités de paiement<span class="statement__sep"></span></span>
+      <span class="statement__item">Opticien optométriste certifié<span class="statement__sep"></span></span>
+      <span class="statement__item">Petites réparations sur place<span class="statement__sep"></span></span>
+      <!-- Duplicate for seamless loop -->
+      <span class="statement__item">Test de la vue gratuit<span class="statement__sep"></span></span>
+      <span class="statement__item">2ème paire offerte pour tous<span class="statement__sep"></span></span>
+      <span class="statement__item">Ouvert le dimanche matin<span class="statement__sep"></span></span>
+      <span class="statement__item">Partenariat toutes mutuelles<span class="statement__sep"></span></span>
+      <span class="statement__item">Facilités de paiement<span class="statement__sep"></span></span>
+      <span class="statement__item">Opticien optométriste certifié<span class="statement__sep"></span></span>
+      <span class="statement__item">Petites réparations sur place<span class="statement__sep"></span></span>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       PRESENTATION
+  ===================================================== -->
+  <section class="presentation" id="presentation">
+    <div class="container">
+      <div class="presentation__grid">
+
+        <div class="presentation__img-col reveal-left">
+          <img src="joshua-hoehne-gb0dKose0QU-unsplash.jpg" alt="Opticien optométriste Zoom Optical"
+            class="presentation__img-main">
+          <img
+            src="https://le-de.cdn-website.com/fe1ff0adf8c74240aa503d04dacb48c3/dms3rep/multi/opt/24865a40-18de-40e5-bc7e-fb0e0735f0e8-1600-1992w.jpg"
+            alt="Lentilles de contact" class="presentation__img-accent">
+        </div>
+
+        <div class="presentation__text-col reveal-right">
+          <span class="section-label">Votre opticien de confiance</span>
+          <h2 class="section-title">
+            Expert en vision,<br>
+            <em>passionné de style</em>
+          </h2>
+          <p class="presentation__body">
+            Zoom Optical à Sucy-en-Brie, c'est une équipe d'opticiens optométristes certifiés, spécialistes des verres
+            progressifs et des lentilles de contact. Nous vous accompagnons avec des conseils personnalisés et une
+            qualité de service au meilleur prix — avec un partenariat tiers payant pour toutes les mutuelles.
+          </p>
+          <a href="tel:0145903405" class="btn-primary" style="width: fit-content;">
+            Nous appeler
+          </a>
+          <div class="certifications">
+            <div class="cert-item">Opticien Optométriste certifié</div>
+            <div class="cert-item">Spécialiste verres progressifs</div>
+            <div class="cert-item">Spécialiste lentilles de contact</div>
+            <div class="cert-item">Petites réparations sur place</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SERVICES
+  ===================================================== -->
+  <section class="services" id="services">
+    <div class="container">
+
+      <div class="services__header">
+        <div class="reveal-left">
+          <span class="section-label">Ce que nous proposons</span>
+          <h2 class="section-title">
+            Tous vos besoins<br>
+            <em>optiques, ici.</em>
+          </h2>
+        </div>
+        <p class="services__intro reveal-right stagger-2">
+          Des lunettes de vue aux lentilles de contact, en passant par les accessoires et les devis gratuits — nous
+          couvrons l'ensemble de vos besoins avec expertise et bienveillance.
+        </p>
+      </div>
+
+      <div class="services__grid">
+        <div class="service-card reveal stagger-1">
+          <div class="service-card__num">01</div>
+          <h3 class="service-card__title">Lunettes</h3>
+          <ul class="service-card__list">
+            <li>Lunettes de vue</li>
+            <li>Lunettes solaires</li>
+            <li>Lunettes enfant</li>
+            <li>Lunettes de repos</li>
+            <li>Verres progressifs</li>
+            <li>Verres anti-reflets</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal stagger-2">
+          <div class="service-card__num">02</div>
+          <h3 class="service-card__title">Lentilles</h3>
+          <ul class="service-card__list">
+            <li>Lentilles de contact</li>
+            <li>Lentilles de couleur</li>
+            <li>Produits d'entretien lentilles</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal stagger-3">
+          <div class="service-card__num">03</div>
+          <h3 class="service-card__title">Accessoires</h3>
+          <ul class="service-card__list">
+            <li>Boîtiers</li>
+            <li>Cordons</li>
+            <li>Chiffons optiques</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal stagger-4">
+          <div class="service-card__num">04</div>
+          <h3 class="service-card__title">Services+</h3>
+          <ul class="service-card__list">
+            <li>Devis gratuit</li>
+            <li>Conseils personnalisés</li>
+            <li>Test de la vue gratuit</li>
+            <li>Petites réparations</li>
+            <li>Tiers payant mutuelle</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================
+       BRANDS TICKER
+  ===================================================== -->
+  <div class="brands">
+    <span class="brands__label reveal">Nos marques</span>
+    <div class="brands__track">
+      <div class="brands__inner">
+        <span class="brands__item">Gucci</span>
+        <span class="brands__item">Ray-Ban</span>
+        <span class="brands__item">Givenchy</span>
+        <span class="brands__item">Guess</span>
+        <span class="brands__item">Nike</span>
+        <span class="brands__item">Dolce &amp; Gabbana</span>
+        <span class="brands__item">Carrera</span>
+        <span class="brands__item">Essilor</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="brands__item">Gucci</span>
+        <span class="brands__item">Ray-Ban</span>
+        <span class="brands__item">Givenchy</span>
+        <span class="brands__item">Guess</span>
+        <span class="brands__item">Nike</span>
+        <span class="brands__item">Dolce &amp; Gabbana</span>
+        <span class="brands__item">Carrera</span>
+        <span class="brands__item">Essilor</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       GALLERY
+  ===================================================== -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+
+      <div class="gallery__header">
+        <div>
+          <span class="section-label reveal">Notre univers</span>
+          <h2 class="section-title reveal stagger-1">
+            Découvrez <em>la galerie</em>
+          </h2>
+        </div>
+        <a href="#contact" class="btn-primary reveal stagger-2">Nous rendre visite</a>
+      </div>
+
+      <div class="gallery__grid">
+        <div class="gallery__item reveal stagger-1">
+          <img
+            src="https://le-de.cdn-website.com/fe1ff0adf8c74240aa503d04dacb48c3/dms3rep/multi/opt/8a8bd265-58f6-4b15-a5ce-5e39b30c2058-1600-1992w.jpg"
+            alt="Vue du magasin Zoom Optical" class="gallery__img">
+        </div>
+        <div class="gallery__item reveal stagger-2">
+          <img
+            src="https://le-de.cdn-website.com/fe1ff0adf8c74240aa503d04dacb48c3/dms3rep/multi/opt/82bd7581-dfdb-46f7-b905-36ff1fe4d6fd-1600-1992w.jpg"
+            alt="Opticien optométriste" class="gallery__img">
+        </div>
+        <div class="gallery__item reveal stagger-3">
+          <img
+            src="https://le-de.cdn-website.com/fe1ff0adf8c74240aa503d04dacb48c3/dms3rep/multi/opt/63b7110a-327c-4e02-ad23-b2e0709c314e-1600-1992w.jpg"
+            alt="Collection lunettes de soleil" class="gallery__img">
+        </div>
+        <div class="gallery__item reveal stagger-2">
+          <img
+            src="https://le-de.cdn-website.com/fe1ff0adf8c74240aa503d04dacb48c3/dms3rep/multi/opt/2fad98e0-f71b-4d1b-828d-7f9089013bcb-1600-1992w.jpg"
+            alt="Intérieur du magasin" class="gallery__img">
+        </div>
+        <div class="gallery__item reveal stagger-3">
+          <img
+            src="https://le-de.cdn-website.com/fe1ff0adf8c74240aa503d04dacb48c3/dms3rep/multi/opt/40eed03b-0b82-43df-a645-f30d3f855de5-1600-1992w.jpg"
+            alt="Montures adaptées" class="gallery__img">
+        </div>
+        <div class="gallery__item reveal stagger-4">
+          <img
+            src="https://le-de.cdn-website.com/fe1ff0adf8c74240aa503d04dacb48c3/dms3rep/multi/opt/24865a40-18de-40e5-bc7e-fb0e0735f0e8-1600-1992w.jpg"
+            alt="Lentilles de contact" class="gallery__img">
+        </div>
+        <div class="gallery__item reveal stagger-5">
+          <img
+            src="https://le-de.cdn-website.com/fe1ff0adf8c74240aa503d04dacb48c3/dms3rep/multi/opt/3862d5b0-2df9-433e-90ba-bbf89f87c7e6-1600-1992w.jpg"
+            alt="Zoom Optical Val-de-Marne" class="gallery__img">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================
+       AVANTAGES
+  ===================================================== -->
+  <section class="avantages">
+    <div class="container">
+      <div class="avantages__header">
+        <span class="section-label reveal">Nos petits plus</span>
+        <h2 class="section-title reveal stagger-1">
+          Pourquoi nous<br><em>choisir</em>
+        </h2>
+      </div>
+
+      <div class="avantages__grid">
+        <div class="avantage-card reveal stagger-1">
+          <div class="avantage-card__num">01</div>
+          <h3 class="avantage-card__title">Ouvert le dimanche matin</h3>
+          <p class="avantage-card__text">Parce que votre vision n'attend pas, nous ouvrons nos portes le dimanche matin
+            pour vous accueillir 7j/7.</p>
+        </div>
+        <div class="avantage-card reveal stagger-2">
+          <div class="avantage-card__num">02</div>
+          <h3 class="avantage-card__title">2ème paire offerte pour tous</h3>
+          <p class="avantage-card__text">Bénéficiez d'une deuxième paire de lunettes entièrement offerte sur toute notre
+            collection, sans condition de ressources.</p>
+        </div>
+        <div class="avantage-card reveal stagger-3">
+          <div class="avantage-card__num">03</div>
+          <h3 class="avantage-card__title">Partenariat mutuelles</h3>
+          <p class="avantage-card__text">Tiers payant accepté avec toutes les mutuelles. Zéro avance de frais, zéro
+            démarche administrative de votre côté.</p>
+        </div>
+        <div class="avantage-card reveal stagger-4">
+          <div class="avantage-card__num">04</div>
+          <h3 class="avantage-card__title">Facilités de paiement</h3>
+          <p class="avantage-card__text">Des solutions adaptées à votre budget. La qualité optique est un droit — nous
+            mettons tout en œuvre pour la rendre accessible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       CONTACT
+  ===================================================== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact__grid">
+
+        <div class="reveal-left">
+          <span class="section-label">Nous trouver</span>
+          <h2 class="section-title">
+            Venez nous<br><em>rendre visite</em>
+          </h2>
+
+          <div class="contact__details">
+            <div class="contact__row">
+              <span class="contact__row-label">Adresse</span>
+              <span class="contact__row-value">1 av. de la Gare</span>
+              <span class="contact__row-sub">94370 Sucy-en-Brie, Val-de-Marne</span>
+            </div>
+            <div class="contact__row">
+              <span class="contact__row-label">Téléphone</span>
+              <span class="contact__row-value">
+                <a href="tel:0145903405">01 45 90 34 05</a>
+              </span>
+            </div>
+            <div class="contact__row">
+              <span class="contact__row-label">Horaires</span>
+              <span class="contact__row-value">Lun &ndash; Sam</span>
+              <span class="contact__row-sub">+ Dimanche matin</span>
+            </div>
+          </div>
+
+          <div class="contact__social">
+            <span class="contact__social-lbl">Suivez-nous</span>
+            <a href="https://www.facebook.com/Z00M.Optical" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
+
+        <div class="contact__visual-wrap reveal-right">
+          <img src="jarmoluk-glasses-427970_1280.jpg" alt="Magasin Zoom Optical à Sucy-en-Brie" class="contact__visual">
+          <div class="contact__visual-label">
+            <p class="contact__visual-address">
+              1 av. de la Gare<br>
+              94370 Sucy-en-Brie
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       FOOTER
+  ===================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <img src="logoZoom.png" alt="Zoom Optical" class="footer__logo">
+        <span class="footer__copy">&copy; 2024 Zoom Optical &mdash; Sucy-en-Brie</span>
+        <div class="footer__links">
+          <a href="#">Mentions légales</a>
+          <a href="#">Politique cookies</a>
+          <a href="https://www.facebook.com/Z00M.Optical" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ===================================================== -->
+  <script>
+    // ----- Navbar scroll behavior -----
+    const navbar = document.getElementById('navbar');
+
+    function updateNav() {
+      const scrolled = window.scrollY > 30;
+      navbar.classList.toggle('scrolled', scrolled);
+    }
+
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav(); // run once on load
+
+    // ----- Hamburger menu -----
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
+
+    // Close mobile nav when a link is clicked
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+        hamburger.setAttribute('aria-label', 'Ouvrir le menu');
+      });
+    });
+
+    // ----- Scroll reveal via Intersection Observer -----
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.10,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ----- Hero parallax (transform only — hardware accelerated) -----
+    const heroImg = document.getElementById('heroImg');
+
+    if (heroImg) {
+      function applyParallax() {
+        const scrollY = window.scrollY;
+        const maxScroll = window.innerHeight;
+        if (scrollY <= maxScroll) {
+          heroImg.style.transform = `translateY(${scrollY * 0.28}px)`;
+        }
+      }
+      window.addEventListener('scroll', applyParallax, { passive: true });
+    }
+
+    // ----- Smooth scroll for anchor links -----
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const hash = this.getAttribute('href');
+        const target = document.querySelector(hash);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ----- Pause tickers on reduced-motion preference -----
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.statement__track, .brands__inner').forEach(el => {
+        el.style.animationPlayState = 'paused';
+      });
+    }
+  </script>
+
+</body>
+
+</html>
